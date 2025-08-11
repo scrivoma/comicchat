@@ -1,0 +1,129 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+#chat-container {
+    max-width: 600px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#chat-messages {
+    height: 400px;
+    overflow-y: scroll;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+#chat-input {
+    display: flex;
+    padding: 10px;
+}
+
+#username-input {
+    width: 150px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+#message-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#send-button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    background-color: #ccc; /* Default avatar color */
+}
+
+.speech-bubble {
+    position: relative;
+    background: #007bff;
+    color: #fff;
+    border-radius: .4em;
+    padding: 15px;
+    max-width: 70%;
+}
+
+.speech-bubble:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border: 20px solid transparent;
+    border-right-color: #007bff;
+    border-left: 0;
+    border-bottom: 0;
+    margin-top: -10px;
+    margin-left: -20px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+/* Alternate message alignment for "self" messages */
+.message.self {
+    flex-direction: row-reverse;
+}
+
+.message.self .content {
+    align-items: flex-end;
+}
+
+.message.self .speech-bubble {
+    background: #28a745;
+}
+
+.message.self .speech-bubble:after {
+    left: auto;
+    right: -20px;
+    border-right-color: transparent;
+    border-left-color: #28a745;
+    border-right: 0;
+    border-top: 0;
+    margin-left: 0;
+    margin-right: -20px;
+}
+
+.message.self .avatar {
+    margin-left: 15px;
+    margin-right: 0;
+}
